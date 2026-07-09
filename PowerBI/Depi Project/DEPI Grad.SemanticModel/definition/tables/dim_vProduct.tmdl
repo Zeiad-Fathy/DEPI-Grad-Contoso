@@ -1,0 +1,255 @@
+table dim_vProduct
+	lineageTag: c032648f-5454-49c8-8922-8c4d0b31b8cd
+
+	column ProductKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 73ccd684-bab2-417f-a5bb-59d5b094c984
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductLabel
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 4677ed5f-574b-48ea-8e01-115d7e946e5f
+		summarizeBy: none
+		sourceColumn: ProductLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 0cebffae-1410-48a1-b764-eefd6592b905
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 80ff45fd-3be3-472e-8e1b-d92d3d513782
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3b91f52d-1c89-4964-b0a2-003b3301139c
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 89bbcbe1-050d-4ba8-9869-cb5068f17702
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductBreadcrumb
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 8e876225-5381-4ef2-ab06-596219eee767
+		summarizeBy: none
+		sourceColumn: ProductBreadcrumb
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 717ae07c-521b-403d-a841-c3dfe0ceb531
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: f22d7adf-8cf8-4b43-9a98-1f5db73640f1
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3b90f179-080b-4b73-bec6-ff411de6549f
+		summarizeBy: none
+		sourceColumn: ClassName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StyleName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 620b0880-b60a-433a-8908-e4b64bdf6cc4
+		summarizeBy: none
+		sourceColumn: StyleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColorName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5812effe-e210-457a-badb-c26ecc642c4b
+		summarizeBy: none
+		sourceColumn: ColorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 38f746dd-0708-4f56-bd2b-ead754fad4a8
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeRange
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3d3280ac-b130-4976-9f2c-2b1aca357eaa
+		summarizeBy: none
+		sourceColumn: SizeRange
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 15ed92fc-71dc-4166-accf-b0b51c4f8f38
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitOfMeasureName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 511b127f-52f5-4d5a-8541-db668bd843bb
+		summarizeBy: none
+		sourceColumn: UnitOfMeasureName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockTypeName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 541b0c6c-742b-4eb7-b8f2-f4c33220e88c
+		summarizeBy: none
+		sourceColumn: StockTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CatalogCost
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 2fd7d09d-e0b9-459e-9705-5a4a04df3462
+		summarizeBy: none
+		sourceColumn: CatalogCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column CatalogPrice
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 7eb808f0-a6d9-4439-9aa9-15fa35ef6ba8
+		summarizeBy: sum
+		sourceColumn: CatalogPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CatalogGrossMarginPct
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 110ff0f7-4150-4104-8b2c-319b623d8b39
+		summarizeBy: sum
+		sourceColumn: CatalogGrossMarginPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvailableForSaleDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 33998282-8e92-4acd-8ec4-0a55b391f3d4
+		summarizeBy: none
+		sourceColumn: AvailableForSaleDate
+
+		variation Variation
+			isDefault
+			relationship: a696e5fd-85be-4b36-93dc-1a456390622c
+			defaultHierarchy: LocalDateTable_498bbfdf-d12b-4e5e-b7be-3bc9cedc81d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StopSaleDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: be9654f9-5a85-4cd2-bb04-d1a532f4d699
+		summarizeBy: none
+		sourceColumn: StopSaleDate
+
+		variation Variation
+			isDefault
+			relationship: e95f3411-e3ba-4c61-96f0-7ee7bcd5d3ff
+			defaultHierarchy: LocalDateTable_c435218a-fbe8-478c-aa9a-507e9be7701a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductStatus
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 1aff35e3-138b-4b25-bd0f-7b419a212ae5
+		summarizeBy: none
+		sourceColumn: ProductStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CatalogueAgeYears
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bde65e6d-99bb-4c8b-a196-8450471cb6c5
+		summarizeBy: sum
+		sourceColumn: CatalogueAgeYears
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vProduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vProduct = Source{[Schema="dbo",Item="dim_vProduct"]}[Data]
+				in
+				    dbo_dim_vProduct
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

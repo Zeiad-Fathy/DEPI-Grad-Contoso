@@ -1,0 +1,159 @@
+table dim_vPromotion
+	lineageTag: df7a9f6c-b343-4595-ab43-6e215cf8c6c6
+
+	column PromotionKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 584f2a74-9535-431a-9bc8-b854c8c6ca91
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionLabel
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 59100469-e793-49ae-bfff-642faa618ecb
+		summarizeBy: none
+		sourceColumn: PromotionLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5606948a-7ac5-452c-9983-c5d3c264a527
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionDescription
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 07bb4c88-8c92-4d94-853d-69d2ec102777
+		summarizeBy: none
+		sourceColumn: PromotionDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionType
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: a27caf89-4ed8-4a99-9a50-1d43314eed67
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionCategory
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 370e11ea-0fe7-450f-a951-a1681bc1588e
+		summarizeBy: none
+		sourceColumn: PromotionCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPercent
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: c93859d6-51e1-4e0e-8634-75f65804ff41
+		summarizeBy: none
+		sourceColumn: DiscountPercent
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8dd0e16a-758a-4feb-92d7-ec5bc0673949
+		summarizeBy: sum
+		sourceColumn: MinQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 01ddbbf2-09aa-41c9-bc5b-9ac0a1d28913
+		summarizeBy: sum
+		sourceColumn: MaxQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountTier
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 8681eaee-bcb6-4e85-af52-e8a33ce9b64b
+		summarizeBy: none
+		sourceColumn: DiscountTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: a0ca12f4-adc5-4494-8e6f-e9d83e2d0398
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 5dd74725-7ba1-4285-871d-38fc90db5a65
+			defaultHierarchy: LocalDateTable_b8e8b10c-83db-4871-9b24-3008a1808e56.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 3b3e66b8-42f0-4325-8269-8b0e785adbde
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 0a0bc76f-2301-4184-8ff2-fae7c549b265
+			defaultHierarchy: LocalDateTable_c1c81416-4a87-434f-b776-ac4008d0daae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PromotionStatus
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 0c08fcb8-e648-4a11-880f-cc44d3e6a81e
+		summarizeBy: none
+		sourceColumn: PromotionStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionDurationDays
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bb8dc8f7-42ac-4dfb-b36e-e702734ff8fd
+		summarizeBy: sum
+		sourceColumn: PromotionDurationDays
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vPromotion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vPromotion = Source{[Schema="dbo",Item="dim_vPromotion"]}[Data]
+				in
+				    dbo_dim_vPromotion
+

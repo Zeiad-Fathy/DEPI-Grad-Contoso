@@ -1,0 +1,157 @@
+table fact_vMarketingSpend
+	lineageTag: 83033e0e-25d3-4a28-9895-8449e67726aa
+
+	column MarketingSpendID
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1e754d4c-3c46-4790-9141-1979cee563a1
+		summarizeBy: count
+		sourceColumn: MarketingSpendID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcquisitionChannelKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: cc95ed37-9bac-451c-9e29-cbe09bdd067a
+		summarizeBy: count
+		sourceColumn: AcquisitionChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDateKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 29a168c2-4703-4f0a-b5da-6f4abe4d289c
+		summarizeBy: count
+		sourceColumn: MonthStartDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: da4eeec5-8af1-4f8f-871f-4841155da99e
+		summarizeBy: none
+		sourceColumn: MonthStartDate
+
+		variation Variation
+			isDefault
+			relationship: 0b7fa969-bbef-4e18-990f-518586278541
+			defaultHierarchy: LocalDateTable_721a2ea9-7207-4f25-a607-c6b4d0e98242.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearMonthKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 64b7e0bf-2a17-41b8-8ecf-0ad99c0b4caf
+		summarizeBy: count
+		sourceColumn: YearMonthKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlySpend
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: ed76ef89-d1a6-4314-b9da-a0436c74c2e5
+		summarizeBy: sum
+		sourceColumn: MonthlySpend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Impressions
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 54dc6205-0cae-45ff-aec5-9837f4cc2f5c
+		summarizeBy: sum
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clicks
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0e206770-850c-4bf1-8e58-68237b42585c
+		summarizeBy: sum
+		sourceColumn: Clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewCustomersAcquired
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 15dce1b7-2298-40bc-841f-94a6fde61ba1
+		summarizeBy: sum
+		sourceColumn: NewCustomersAcquired
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostPerClick
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 5d402a20-3f03-4a35-a241-0ee06d27dd76
+		summarizeBy: sum
+		sourceColumn: CostPerClick
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostPerAcquisition
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 046eebcb-457d-4a04-911f-987bdbbb973a
+		summarizeBy: sum
+		sourceColumn: CostPerAcquisition
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClickThroughRate
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 16f50874-46d9-413b-9688-bcdaa5f8c42f
+		summarizeBy: sum
+		sourceColumn: ClickThroughRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpendEfficiencyTier
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 13883c95-22f2-4e1a-afaa-0cc27ed6f773
+		summarizeBy: none
+		sourceColumn: SpendEfficiencyTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_vMarketingSpend = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_fact_vMarketingSpend = Source{[Schema="dbo",Item="fact_vMarketingSpend"]}[Data]
+				in
+				    dbo_fact_vMarketingSpend
+
+	annotation PBI_ResultType = Table
+

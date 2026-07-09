@@ -1,0 +1,293 @@
+table dim_vCustomer
+	lineageTag: eb8ce529-f431-4322-99b7-2a991d3337dd
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ac754a01-be8f-466a-8933-ea9ba492b61c
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5c41ccfc-1557-4181-a879-44d7fbf184a6
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 8c058e16-6e46-4e34-a2e3-9e8ce775f0c7
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5f6a592c-a12b-485d-aca0-fbe4f0b23487
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 16f91608-7592-483c-878a-5a9a8006fc64
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: d114d658-3c95-479f-9c15-b1620866dee6
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: c8829502-54d9-4554-9abc-190c8c9ef9b1
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 2292d31f-1a00-41dd-81e0-7dbb9499cdf1
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: bab44d7c-b089-4a10-b688-c596da2cfc19
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: 02ac2633-5a35-4b17-a7c8-5c5442a15e5e
+			defaultHierarchy: LocalDateTable_0f220a82-00c9-4d3c-8cd3-e1856ec2b2e2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Age
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d26434da-3fc6-4aba-951d-d0696ac846d8
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 4124f921-8733-4f93-8711-2d05cfd52bfd
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 72d8edb0-9b17-495e-ba4f-a6a14b27991b
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 7a51f090-841f-46a8-afa1-39d8393fb320
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: d7581c4b-f9b0-41fa-9e93-cdfcde6b1444
+		summarizeBy: none
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberChildrenAtHome
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5687c1d2-b960-40c1-8c4a-ca0ac8dc0450
+		summarizeBy: none
+		sourceColumn: NumberChildrenAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column HouseOwnerFlag
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 4100e007-901e-4e5a-9b1b-08da36d1c2d3
+		summarizeBy: none
+		sourceColumn: HouseOwnerFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberCarsOwned
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: ced5a7c1-44f5-4d53-923c-1be5230a0c4f
+		summarizeBy: none
+		sourceColumn: NumberCarsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: cd987ca1-0b91-4801-a314-2fb277f70b87
+		summarizeBy: none
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeGroup
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: ef3b0ed8-b447-4f21-a1f7-8fe0da37078b
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column LifeStage
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 53ba8a65-b8f4-4e2b-9c9f-30d9a458022e
+		summarizeBy: none
+		sourceColumn: LifeStage
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateFirstPurchase
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 9b23af90-0d8f-4bd0-b292-a4b12314b8fc
+		summarizeBy: none
+		sourceColumn: DateFirstPurchase
+
+		variation Variation
+			isDefault
+			relationship: f6682bdf-422c-4e0e-8679-a9a76c723749
+			defaultHierarchy: LocalDateTable_7e91e9de-d7aa-43fd-a91a-6f88dd489fdc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerTenureYears
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 02e263b4-55f2-4c85-8181-3479a4155361
+		summarizeBy: sum
+		sourceColumn: CustomerTenureYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerLifecycleStage
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: c942737e-43a0-4987-a84f-1c69bf03ba6c
+		summarizeBy: none
+		sourceColumn: CustomerLifecycleStage
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: e6d53ecf-b35c-4b02-82b0-8b0509d99786
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine2
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 572e456e-0e71-4d13-b6a3-dc02120be47c
+		summarizeBy: none
+		sourceColumn: AddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerContinent
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: cad9cccd-0d6c-4552-96b4-a4b9b47584ce
+		summarizeBy: none
+		sourceColumn: CustomerContinent
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCountry
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: c70cbca9-02e7-4ce2-837d-fe4a0929939b
+		summarizeBy: none
+		sourceColumn: CustomerCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerState
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: f064917f-6923-43fd-8098-fc1a5716f96b
+		summarizeBy: none
+		sourceColumn: CustomerState
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCity
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: cd598a40-8b29-443d-9799-8843506e9a33
+		summarizeBy: none
+		sourceColumn: CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vCustomer = Source{[Schema="dbo",Item="dim_vCustomer"]}[Data]
+				in
+				    dbo_dim_vCustomer
+

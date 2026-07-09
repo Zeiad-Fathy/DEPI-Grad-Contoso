@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DEPI Grad"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e731ba7-c14e-4edd-86ce-39d1847209cd"
+  }
+}

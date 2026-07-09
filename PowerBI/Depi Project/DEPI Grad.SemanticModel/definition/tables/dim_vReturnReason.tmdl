@@ -1,0 +1,69 @@
+table dim_vReturnReason
+	lineageTag: 06388640-e22c-4442-b4a7-853fdf7af79a
+
+	column ReturnReasonKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a14aa1be-1c04-4437-ba84-05b3f01d6941
+		summarizeBy: none
+		sourceColumn: ReturnReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnReasonCode
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 9b156d64-eed9-44ea-a7f8-9b797d64f35b
+		summarizeBy: none
+		sourceColumn: ReturnReasonCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnReasonName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: d0ec372f-0f0c-4896-850f-f50bbef955b1
+		summarizeBy: none
+		sourceColumn: ReturnReasonName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnReasonCategory
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5d98352f-cd6b-4841-8572-7cb13bc6b881
+		summarizeBy: none
+		sourceColumn: ReturnReasonCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOperationalFailure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 7d687d83-ff4c-4e7e-96eb-d828e2aa4f1b
+		summarizeBy: none
+		sourceColumn: IsOperationalFailure
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppliesTo
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 125434ee-e9b2-4128-8d3d-f337f8cc4bf1
+		summarizeBy: none
+		sourceColumn: AppliesTo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vReturnReason = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vReturnReason = Source{[Schema="dbo",Item="dim_vReturnReason"]}[Data]
+				in
+				    dbo_dim_vReturnReason
+

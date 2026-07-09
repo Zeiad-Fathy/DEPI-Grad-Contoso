@@ -1,0 +1,80 @@
+table fact_vCustomerAcquisition
+	lineageTag: 77c8136e-f0b8-466f-ac56-c96efe8dc664
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 040de72a-287c-49ef-8480-96a3e26c719f
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcquisitionChannelKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: db460335-630d-4146-a5d5-3b6314f18623
+		summarizeBy: none
+		sourceColumn: AcquisitionChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcquisitionDateKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: edd2cc30-d853-4f20-991e-154a4bc3b322
+		summarizeBy: count
+		sourceColumn: AcquisitionDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcquisitionDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 8cfe4044-caed-4d77-963b-8acc67e50621
+		summarizeBy: none
+		sourceColumn: AcquisitionDate
+
+		variation Variation
+			isDefault
+			relationship: e154cc68-a3d1-48db-8c9b-9ab2f91af0ff
+			defaultHierarchy: LocalDateTable_7d2c8593-8720-4531-ae17-3e7720a4c9c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CACMidpoint
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: d9e039ef-d395-4e0d-bd79-4f5354cd1e3d
+		summarizeBy: none
+		sourceColumn: CACMidpoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column CACTier
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 269edb38-218d-4be2-9006-2ea6f29bdd40
+		summarizeBy: none
+		sourceColumn: CACTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_vCustomerAcquisition = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_fact_vCustomerAcquisition = Source{[Schema="dbo",Item="fact_vCustomerAcquisition"]}[Data]
+				in
+				    dbo_fact_vCustomerAcquisition
+

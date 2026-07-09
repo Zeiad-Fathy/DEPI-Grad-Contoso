@@ -1,0 +1,207 @@
+table fact_vStoreSales
+	lineageTag: 0826c13e-297a-4006-b9d9-f97bd950ed1a
+
+	column SalesKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ea2b61d3-c358-45e6-ae1d-df319fd6da65
+		summarizeBy: count
+		sourceColumn: SalesKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8024b167-af94-4218-b11c-e1086ad68ab4
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: b14007f9-7a10-4958-9998-191bf5e48d1a
+		summarizeBy: none
+		sourceColumn: SaleDate
+
+		variation Variation
+			isDefault
+			relationship: f7b28e0e-dabd-4537-83fb-7ea1d95b3da4
+			defaultHierarchy: LocalDateTable_009c76f6-0dbc-4181-bf7e-6f8c8accd417.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ChannelKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 399918a3-3823-40e9-8ea9-9a436447cfbf
+		summarizeBy: count
+		sourceColumn: ChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 652d64d5-b36b-427a-bbbd-ff6aad9fb587
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a437b106-b54e-4a46-b330-63a11a85281d
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 35b1c219-9b40-4817-b888-b752cb45e252
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8c13491b-53b4-44ea-973e-b899966d298f
+		summarizeBy: count
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f4314279-32de-467f-8a64-38d54fc635a0
+		summarizeBy: sum
+		sourceColumn: SalesQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 288b1974-878e-410c-aa38-e551a82a1bd8
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c6ee0347-50eb-40fb-9db3-b0a5a4f0d615
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 37cc3bea-2dcf-4166-bfaf-400da29f0f70
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8257b1cf-843a-4de0-911d-cd603ad4f66f
+		summarizeBy: sum
+		sourceColumn: DiscountQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountAmount
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 8e4c1617-8436-4490-a43b-217c1d7136c1
+		summarizeBy: none
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCost
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: a7d2c86a-b02c-4266-aa97-bac0331ecb47
+		summarizeBy: sum
+		sourceColumn: TotalCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: f92f77f9-05cc-4e79-a576-675819b77dba
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: cff60a4d-c1c6-45c4-950b-efd6be908e84
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfit
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: e45490a7-7e83-4347-9c44-f5d076171e2a
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_vStoreSales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_fact_vStoreSales = Source{[Schema="dbo",Item="fact_vStoreSales"]}[Data]
+				in
+				    dbo_fact_vStoreSales
+
+	annotation PBI_ResultType = Table
+

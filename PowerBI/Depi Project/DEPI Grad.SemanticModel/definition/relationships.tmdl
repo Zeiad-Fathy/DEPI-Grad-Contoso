@@ -1,0 +1,183 @@
+relationship 8a29db63-00e7-4e65-9dde-38c3e8aa2233
+	fromColumn: fact_vCustomerAcquisition.AcquisitionChannelKey
+	toColumn: dim_vAcquisitionChannel.AcquisitionChannelKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9e88f79e-3a56-4e12-b196-acce0c3b0107
+	fromColumn: fact_vCustomerAcquisition.CustomerKey
+	toColumn: dim_vCustomer.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d5ed3508-2c7b-4034-8067-268bcd7393ae
+	fromColumn: fact_vOnlineSales.DateKey
+	toColumn: dim_vDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 63c60cd1-462d-4534-8a34-f43457ccf094
+	fromColumn: fact_vOnlineSales.CustomerKey
+	toColumn: dim_vCustomer.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d151bf51-9367-4e14-a0e5-0cb6538de326
+	fromColumn: fact_vOnlineSales.ProductKey
+	toColumn: dim_vProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 585b622f-0c3e-4b6c-adbe-49effd55282b
+	fromColumn: fact_vOnlineSales.PromotionKey
+	toColumn: dim_vPromotion.PromotionKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6a038599-9373-412c-8554-d7023ef0a916
+	fromColumn: fact_vOnlineSales.StoreKey
+	toColumn: dim_vStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0fa257c4-d4df-40ed-93f0-190fde6e5ba1
+	fromColumn: fact_vReturns.OriginalSaleDateKey
+	toColumn: dim_vDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 180d2278-a5e0-4ea1-ab6c-6eac3a0c9fed
+	isActive: false
+	fromColumn: fact_vReturns.ReturnDateKey
+	toColumn: dim_vDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 62d9854b-22b8-4d32-9a9f-4866a6d75a9d
+	fromColumn: fact_vReturns.CustomerKey
+	toColumn: dim_vCustomer.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0a661df8-cc1d-4ffc-9437-f60a371e7d6e
+	fromColumn: fact_vReturns.ProductKey
+	toColumn: dim_vProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 960396e1-1d3a-4b97-aa0d-adb5c1f92795
+	fromColumn: fact_vReturns.ReturnReasonKey
+	toColumn: dim_vReturnReason.ReturnReasonKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 221f8c89-96ef-4f0d-8248-7272e8c3d789
+	fromColumn: fact_vReturns.StoreKey
+	toColumn: dim_vStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5ac2eb61-b96c-4003-8c4a-456b6c1bf390
+	fromColumn: fact_vStoreSales.DateKey
+	toColumn: dim_vDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 080a7726-d09d-4434-8069-6365614e6628
+	fromColumn: fact_vStoreSales.ProductKey
+	toColumn: dim_vProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 08c107e4-7ea6-4be4-a465-ddffddb8057c
+	fromColumn: fact_vStoreSales.PromotionKey
+	toColumn: dim_vPromotion.PromotionKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4b68ca9e-de68-40ab-8d72-e766b5a75a2e
+	fromColumn: fact_vStoreSales.StoreKey
+	toColumn: dim_vStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0b7fa969-bbef-4e18-990f-518586278541
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vMarketingSpend.MonthStartDate
+	toColumn: LocalDateTable_721a2ea9-7207-4f25-a607-c6b4d0e98242.Date
+
+relationship f7b28e0e-dabd-4537-83fb-7ea1d95b3da4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vStoreSales.SaleDate
+	toColumn: LocalDateTable_009c76f6-0dbc-4181-bf7e-6f8c8accd417.Date
+
+relationship 5dd74725-7ba1-4285-871d-38fc90db5a65
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vPromotion.StartDate
+	toColumn: LocalDateTable_b8e8b10c-83db-4871-9b24-3008a1808e56.Date
+
+relationship 0a0bc76f-2301-4184-8ff2-fae7c549b265
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vPromotion.EndDate
+	toColumn: LocalDateTable_c1c81416-4a87-434f-b776-ac4008d0daae.Date
+
+relationship ddfe12e9-a9bb-4d3a-afae-0dfa085b4210
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vReturns.ReturnDate
+	toColumn: LocalDateTable_2556630d-9268-4534-9331-86ed9bd58696.Date
+
+relationship a94c7a4e-849c-42cc-93c8-67c8266e409d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vReturns.OriginalSaleDate
+	toColumn: LocalDateTable_b5e00a23-c312-4f29-8026-43bcab659cc1.Date
+
+relationship 0decc5fb-72c8-4797-81e4-e2a2916bb314
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vOnlineSales.OrderDate
+	toColumn: LocalDateTable_45a89a95-dd69-46bb-98b8-95e20082b60c.Date
+
+relationship e154cc68-a3d1-48db-8c9b-9ab2f91af0ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_vCustomerAcquisition.AcquisitionDate
+	toColumn: LocalDateTable_7d2c8593-8720-4531-ae17-3e7720a4c9c9.Date
+
+relationship 4d9437e7-45ed-41dc-a1fa-55845ecf8b9b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vStore.OpenDate
+	toColumn: LocalDateTable_0646edc5-1cf4-4827-838c-4b785d104d28.Date
+
+relationship 1bce7eed-c0b2-443d-855e-24c23045254c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vStore.CloseDate
+	toColumn: LocalDateTable_333f320c-b954-45fe-a38e-ee8e2c45dc3b.Date
+
+relationship 884494ee-0084-421e-a9eb-6169311c2fa1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vStore.LastRemodelDate
+	toColumn: LocalDateTable_1ac789ac-2416-420c-a5ba-efdedbf743b3.Date
+
+relationship a696e5fd-85be-4b36-93dc-1a456390622c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vProduct.AvailableForSaleDate
+	toColumn: LocalDateTable_498bbfdf-d12b-4e5e-b7be-3bc9cedc81d8.Date
+
+relationship e95f3411-e3ba-4c61-96f0-7ee7bcd5d3ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vProduct.StopSaleDate
+	toColumn: LocalDateTable_c435218a-fbe8-478c-aa9a-507e9be7701a.Date
+
+relationship 067c69d8-0822-4fc8-9b7f-6493882b34fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vDate.Date
+	toColumn: LocalDateTable_3ede9a01-61e6-437f-8733-a621cc8055ba.Date
+
+relationship 02ac2633-5a35-4b17-a7c8-5c5442a15e5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vCustomer.BirthDate
+	toColumn: LocalDateTable_0f220a82-00c9-4d3c-8cd3-e1856ec2b2e2.Date
+
+relationship f6682bdf-422c-4e0e-8679-a9a76c723749
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_vCustomer.DateFirstPurchase
+	toColumn: LocalDateTable_7e91e9de-d7aa-43fd-a91a-6f88dd489fdc.Date
+

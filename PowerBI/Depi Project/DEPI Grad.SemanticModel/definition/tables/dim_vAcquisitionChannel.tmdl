@@ -1,0 +1,249 @@
+table dim_vAcquisitionChannel
+	lineageTag: 08ff0534-b39c-43a0-991d-6cf4aae612cc
+
+	measure 'Total Revenue' =
+			
+			SUM(fact_vOnlineSales[SalesAmount]) +
+			SUM(fact_vStoreSales[SalesAmount])
+		lineageTag: 3a0b6508-3c66-473f-a79f-b7d99a38a9c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Returns' =
+			
+			COUNTROWS(fact_vReturns)
+		formatString: 0
+		lineageTag: 0c73b91d-404d-4e31-b8fe-a6eb98a4cda8
+
+	measure 'Products Sold' =
+			
+			SUM(fact_vOnlineSales[SalesQuantity]) +
+			SUM(fact_vStoreSales[SalesQuantity])
+		formatString: 0
+		lineageTag: fff78f0c-e327-45b4-bec8-6c0524e41296
+
+	measure 'Total Gross Profit' =
+			
+			SUM(fact_vOnlineSales[GrossProfit]) +
+			SUM(fact_vStoreSales[GrossProfit])
+		lineageTag: d87a0992-fa6b-4c62-b175-9f87eaca9672
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin' =
+			
+			DIVIDE(
+			    [Total Gross Profit],
+			    [Total Revenue],
+			    0
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 2e96cd0e-9d04-4af4-8356-b7a50d78ba4e
+
+	measure 'Online Quantity' =
+			
+			SUM(fact_vOnlineSales[SalesQuantity])
+		formatString: 0
+		lineageTag: 306c3cee-9c58-4483-acfa-f8e85e6998d4
+
+	measure 'Online Sales' =
+			
+			SUM(fact_vOnlineSales[SalesAmount])
+		lineageTag: d6a3ab24-2389-45c4-8636-65bc6cf22cbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Store Quantity' =
+			
+			SUM(fact_vStoreSales[SalesQuantity])
+		formatString: 0
+		lineageTag: 340700d7-b178-4902-b4c1-146f10f00ab5
+
+	measure 'Store Sales' =
+			
+			SUM(fact_vStoreSales[SalesAmount])
+		lineageTag: 811c7ec8-0115-4f11-88f1-52e2123ae27b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Products' =
+			
+			CALCULATE(
+			COUNTROWS(dim_vProduct),
+			dim_vProduct[ProductStatus]="Active"
+			)
+		formatString: 0
+		lineageTag: dbe24ded-016e-4dfd-a8dc-b83b40d8d8ab
+
+	measure 'Inactive Products' =
+			
+			CALCULATE(
+			COUNTROWS(dim_vProduct),
+			dim_vProduct[ProductStatus]="Inactive"
+			)
+		formatString: 0
+		lineageTag: 255d6286-3aac-448b-bc15-28cf3448f7a7
+
+	measure Refunded =
+			
+			CALCULATE(
+			COUNTROWS(fact_vReturns),
+			fact_vReturns[IsRefunded]=TRUE()
+			)
+		formatString: 0
+		lineageTag: 7a39683e-e5b0-4ac9-8c5f-c8de7750ed5c
+
+	measure 'Not Refunded' =
+			
+			CALCULATE(
+			COUNTROWS(fact_vReturns),
+			fact_vReturns[IsRefunded]=FALSE()
+			)
+		formatString: 0
+		lineageTag: a6722058-6c5a-498f-b71f-c402c92566d2
+
+	measure 'Avg Refund Days' =
+			
+			AVERAGE(fact_vReturns[ReturnLagDays])
+		lineageTag: a00adca7-dd85-4781-ab0b-a6bcbf87b7a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Growth %' =
+			
+			VAR FirstRevenue =
+			    CALCULATE(
+			        [Total Revenue],
+			        dim_vDate[CalendarYear] = 2023
+			    )
+			
+			VAR LastRevenue =
+			    CALCULATE(
+			        [Total Revenue],
+			        dim_vDate[CalendarYear] = 2025
+			    )
+			
+			RETURN
+			DIVIDE(LastRevenue - FirstRevenue, FirstRevenue)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a8c0e145-b12b-4cfe-9593-f2cfb2fa7eb7
+
+	measure 'Return Rate %' =
+			
+			DIVIDE(
+			    [Total Returns],
+			    [Products Sold]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 88b0253b-dcd0-4535-986c-2cdd8e8d7836
+
+	measure 'Online Revenue' =
+			
+			SUM(fact_vOnlineSales[SalesAmount])
+		lineageTag: 031cebf3-a6a6-472b-bc04-e5e8c2347300
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Returned Items' =
+			
+			SUM(fact_vOnlineSales[ReturnQuantity]) +
+			SUM(fact_vStoreSales[ReturnQuantity])
+		formatString: 0
+		lineageTag: db613b3c-5e3d-4c98-a42b-c90695f231c8
+
+	measure 'Total Categories' =
+			
+			DISTINCTCOUNT(dim_vProduct[CategoryName])
+		formatString: 0
+		lineageTag: 2cd737bc-69ed-4277-b7af-fdbd5ca54056
+
+	measure 'Average Price' = AVERAGE(dim_vProduct[CatalogPrice])
+		lineageTag: fe6bcc31-f398-4a52-936b-3f36a642ef18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AcquisitionChannelKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 731da918-fa71-42a0-aa52-341e37c91875
+		summarizeBy: none
+		sourceColumn: AcquisitionChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3aeca78f-aa75-4957-9c42-3a42af7a7542
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelCategory
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: db962849-ee4d-4b73-9e37-062ff02376da
+		summarizeBy: none
+		sourceColumn: ChannelCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDigital
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: fb1a4f0c-84b4-45f5-8519-d1718e12fa05
+		summarizeBy: none
+		sourceColumn: IsDigital
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimatedCACLow
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 996372a0-9428-472a-a82f-0560afdcee25
+		summarizeBy: none
+		sourceColumn: EstimatedCACLow
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstimatedCACHigh
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 6dd97c3e-938d-4e3e-b8a3-f20ba6d94527
+		summarizeBy: none
+		sourceColumn: EstimatedCACHigh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CACMidpoint
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 19d015d9-575e-470a-b824-e1c63fef8ae5
+		summarizeBy: none
+		sourceColumn: CACMidpoint
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_vAcquisitionChannel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vAcquisitionChannel = Source{[Schema="dbo",Item="dim_vAcquisitionChannel"]}[Data]
+				in
+				    dbo_dim_vAcquisitionChannel
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

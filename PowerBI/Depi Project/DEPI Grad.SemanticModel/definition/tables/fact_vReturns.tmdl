@@ -1,0 +1,209 @@
+table fact_vReturns
+	lineageTag: 2560b999-80c1-4314-8ba3-24ebd323fd73
+
+	column ReturnEventKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6c6af009-a7d0-4405-a695-d88f3d8aeb16
+		summarizeBy: count
+		sourceColumn: ReturnEventKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnEventID
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: e33f7248-c21c-40df-8257-ac7b24f8c1bc
+		summarizeBy: none
+		sourceColumn: ReturnEventID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4a897ace-41dd-46be-8a20-0546a5038f92
+		summarizeBy: count
+		sourceColumn: ReturnDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: c10b314f-7090-4bdf-bb73-db25783750a1
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		variation Variation
+			isDefault
+			relationship: ddfe12e9-a9bb-4d3a-afae-0dfa085b4210
+			defaultHierarchy: LocalDateTable_2556630d-9268-4534-9331-86ed9bd58696.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OriginalSaleDateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d8ae8c67-6d39-4fee-9f29-d0785cef9de4
+		summarizeBy: none
+		sourceColumn: OriginalSaleDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalSaleDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: bbb11189-57d4-42bc-83bf-8710a7f265f4
+		summarizeBy: none
+		sourceColumn: OriginalSaleDate
+
+		variation Variation
+			isDefault
+			relationship: a94c7a4e-849c-42cc-93c8-67c8266e409d
+			defaultHierarchy: LocalDateTable_b5e00a23-c312-4f29-8026-43bcab659cc1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e440b65c-f0b6-452f-93bb-3652b137c620
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d0333849-a3ba-4e78-b4b3-2da6b66dcdcd
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9561eb2a-ba67-483f-9a9d-17003bfda53e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnReasonKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c45c7acf-21a8-4bbd-8450-d8043fdb90a1
+		summarizeBy: none
+		sourceColumn: ReturnReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderNumber
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 87f72547-43da-4585-a4ea-3d0a05f6e076
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderLineNumber
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7a5d4eb6-6a8c-4592-9b63-57b0287a2c48
+		summarizeBy: sum
+		sourceColumn: SalesOrderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0dc0d7ff-1ec6-4047-9943-4ff1bae9e3df
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 6f0258f6-0e88-44c4-b869-c055c94fb59b
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Refund Amount'
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: f95e8bb8-d9ca-4b48-84a2-ffed71d4c8dc
+		summarizeBy: sum
+		sourceColumn: Refund Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsRefunded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: c2de7406-7439-4398-ae1a-c66f1ad670d1
+		summarizeBy: none
+		sourceColumn: IsRefunded
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnLagDays
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a02ae05f-b4a2-40d8-a29a-4c19354b2a40
+		summarizeBy: sum
+		sourceColumn: ReturnLagDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnChannel
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 0a769ab7-5fa8-4cf5-a080-32fc39a4ceb8
+		summarizeBy: none
+		sourceColumn: ReturnChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_vReturns = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_fact_vReturns = Source{[Schema="dbo",Item="fact_vReturns"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dbo_fact_vReturns,{{"RefundAmount", "Refund Amount"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

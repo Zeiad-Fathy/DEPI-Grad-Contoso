@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "arrow47410471416664435.png",
+          "path": "arrow47410471416664435.png",
+          "type": "Image"
+        },
+        {
+          "name": "cart8563242881319472.png",
+          "path": "cart8563242881319472.png",
+          "type": "Image"
+        },
+        {
+          "name": "ChatGPT_Image_Jun_29,_2026,_0418458504232103146.png",
+          "path": "ChatGPT_Image_Jun_29,_2026,_0418458504232103146.png",
+          "type": "Image"
+        },
+        {
+          "name": "ChatGPT_Image_Jun_29,_2026,_0439027968066852015.png",
+          "path": "ChatGPT_Image_Jun_29,_2026,_0439027968066852015.png",
+          "type": "Image"
+        },
+        {
+          "name": "ChatGPT_Image_Jun_29,_2026,_04865888765312758.png",
+          "path": "ChatGPT_Image_Jun_29,_2026,_04865888765312758.png",
+          "type": "Image"
+        },
+        {
+          "name": "ChatGPT_Image_Jun_29,_2026,_049270177321091885.png",
+          "path": "ChatGPT_Image_Jun_29,_2026,_049270177321091885.png",
+          "type": "Image"
+        },
+        {
+          "name": "dollar-coin33683322119471204.png",
+          "path": "dollar-coin33683322119471204.png",
+          "type": "Image"
+        },
+        {
+          "name": "graph913059549840833.png",
+          "path": "graph913059549840833.png",
+          "type": "Image"
+        },
+        {
+          "name": "hexagon5384158894319506.png",
+          "path": "hexagon5384158894319506.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-box-5003325590305823367.png",
+          "path": "icons8-box-5003325590305823367.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-home-507068207513248601.png",
+          "path": "icons8-home-507068207513248601.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-retry-508007599483191743.png",
+          "path": "icons8-retry-508007599483191743.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-sales-503330443839638073.png",
+          "path": "icons8-sales-503330443839638073.png",
+          "type": "Image"
+        },
+        {
+          "name": "increase3119240599081493.png",
+          "path": "increase3119240599081493.png",
+          "type": "Image"
+        },
+        {
+          "name": "rise2822129641339197.png",
+          "path": "rise2822129641339197.png",
+          "type": "Image"
+        },
+        {
+          "name": "undo_(1)4587025429623176.png",
+          "path": "undo_(1)4587025429623176.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

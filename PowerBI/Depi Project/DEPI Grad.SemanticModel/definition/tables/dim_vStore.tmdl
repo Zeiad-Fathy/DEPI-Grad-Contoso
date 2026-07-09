@@ -1,0 +1,248 @@
+table dim_vStore
+	lineageTag: 7b91a474-99a4-4aae-8cf9-5d10cf657390
+
+	column StoreKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4963ecf5-9875-4e18-9e4e-fd4b3dd2fab8
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: f5b2c9fd-80d8-47c3-b8f5-c0ed321388e9
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreType
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: a950544d-eb5e-4a6d-b3cd-3ad2a205b6ed
+		summarizeBy: none
+		sourceColumn: StoreType
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreDescription
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3bd0f8fe-845b-44e1-a7f7-a3a6e6e1e0e7
+		summarizeBy: none
+		sourceColumn: StoreDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreManager
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5116562d-b7c6-4dfe-bd29-90646659e466
+		summarizeBy: sum
+		sourceColumn: StoreManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 09e96f44-8c0e-4105-812d-72fceb329d29
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellingAreaSize
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 2ec8b9cd-e099-478d-99e5-27f918967524
+		summarizeBy: none
+		sourceColumn: SellingAreaSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreSizeCategory
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 521c8643-6757-4ab5-813c-3b6561fd5ddb
+		summarizeBy: none
+		sourceColumn: StoreSizeCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: cefcfaae-91bf-4944-af99-2fca48034d9b
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		variation Variation
+			isDefault
+			relationship: 4d9437e7-45ed-41dc-a1fa-55845ecf8b9b
+			defaultHierarchy: LocalDateTable_0646edc5-1cf4-4827-838c-4b785d104d28.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CloseDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 1237ffa1-6b6d-4f5b-ba34-ff0e1d331fda
+		summarizeBy: none
+		sourceColumn: CloseDate
+
+		variation Variation
+			isDefault
+			relationship: 1bce7eed-c0b2-443d-855e-24c23045254c
+			defaultHierarchy: LocalDateTable_333f320c-b954-45fe-a38e-ee8e2c45dc3b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StoreStatus
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 070473ba-45fe-4c79-98a8-cce80f4778eb
+		summarizeBy: none
+		sourceColumn: StoreStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreAgeYears
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8abc0d11-dab4-41be-9727-442195e6cb5d
+		summarizeBy: sum
+		sourceColumn: StoreAgeYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastRemodelDate
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: d4f45eb7-3a9b-4b84-a11a-87691a9ca5cc
+		summarizeBy: none
+		sourceColumn: LastRemodelDate
+
+		variation Variation
+			isDefault
+			relationship: 884494ee-0084-421e-a9eb-6169311c2fa1
+			defaultHierarchy: LocalDateTable_1ac789ac-2416-420c-a5ba-efdedbf743b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CloseReason
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: eeca380f-f7ee-4a7c-91bf-e785258284bf
+		summarizeBy: none
+		sourceColumn: CloseReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreContinent
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 54b9a0c9-3127-49d5-92aa-f3fbce86b3f1
+		summarizeBy: none
+		sourceColumn: StoreContinent
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCountry
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: f9ad18a1-79cb-4848-a4ed-cd53c4557e5c
+		summarizeBy: none
+		sourceColumn: StoreCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreState
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 35d399bc-306a-4259-954b-b4602db14f00
+		summarizeBy: none
+		sourceColumn: StoreState
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCity
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: fe16341c-2706-49a8-8b8a-95b907dc5176
+		summarizeBy: none
+		sourceColumn: StoreCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorePhone
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: ec999aed-9b85-4811-a0f5-c00a3d619370
+		summarizeBy: none
+		sourceColumn: StorePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreFax
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 19d6c91c-f17d-474e-a961-606e70ecf5e3
+		summarizeBy: none
+		sourceColumn: StoreFax
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: c4d66ea8-bbff-48ca-92af-901e7b5a0a1a
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine2
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: ff5e7fd6-b35d-4d13-b756-2ee5056fb08a
+		summarizeBy: none
+		sourceColumn: AddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 91663b10-225a-4ca0-aaf1-910cb058ccbb
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vStore = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ContosoDEPI"),
+				    dbo_dim_vStore = Source{[Schema="dbo",Item="dim_vStore"]}[Data]
+				in
+				    dbo_dim_vStore
+

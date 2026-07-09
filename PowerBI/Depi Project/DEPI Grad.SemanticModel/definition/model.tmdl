@@ -1,0 +1,46 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_vAcquisitionChannel","dim_vDate","dim_vCustomer","dim_vProduct","dim_vPromotion","dim_vReturnReason","dim_vStore","fact_vCustomerAcquisition","fact_vMarketingSpend","fact_vOnlineSales","fact_vReturns","fact_vStoreSales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_vAcquisitionChannel
+ref table dim_vDate
+ref table dim_vCustomer
+ref table dim_vProduct
+ref table dim_vPromotion
+ref table dim_vReturnReason
+ref table dim_vStore
+ref table fact_vCustomerAcquisition
+ref table fact_vMarketingSpend
+ref table fact_vOnlineSales
+ref table fact_vReturns
+ref table fact_vStoreSales
+ref table DateTableTemplate_7c3e8b57-4fbe-4057-afe6-50e25d3200b1
+ref table LocalDateTable_721a2ea9-7207-4f25-a607-c6b4d0e98242
+ref table LocalDateTable_009c76f6-0dbc-4181-bf7e-6f8c8accd417
+ref table LocalDateTable_b8e8b10c-83db-4871-9b24-3008a1808e56
+ref table LocalDateTable_c1c81416-4a87-434f-b776-ac4008d0daae
+ref table LocalDateTable_2556630d-9268-4534-9331-86ed9bd58696
+ref table LocalDateTable_b5e00a23-c312-4f29-8026-43bcab659cc1
+ref table LocalDateTable_45a89a95-dd69-46bb-98b8-95e20082b60c
+ref table LocalDateTable_7d2c8593-8720-4531-ae17-3e7720a4c9c9
+ref table LocalDateTable_0646edc5-1cf4-4827-838c-4b785d104d28
+ref table LocalDateTable_333f320c-b954-45fe-a38e-ee8e2c45dc3b
+ref table LocalDateTable_1ac789ac-2416-420c-a5ba-efdedbf743b3
+ref table LocalDateTable_498bbfdf-d12b-4e5e-b7be-3bc9cedc81d8
+ref table LocalDateTable_c435218a-fbe8-478c-aa9a-507e9be7701a
+ref table LocalDateTable_3ede9a01-61e6-437f-8733-a621cc8055ba
+ref table LocalDateTable_0f220a82-00c9-4d3c-8cd3-e1856ec2b2e2
+ref table LocalDateTable_7e91e9de-d7aa-43fd-a91a-6f88dd489fdc
+
+ref cultureInfo en-US
+
